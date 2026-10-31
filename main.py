@@ -1,4 +1,4 @@
-from fastapi import FastAPI, UploadFile, File
+from fastapi import FastAPI, UploadFile, File, Response
 from pydantic import BaseModel
 from PIL import Image
 from io import BytesIO
@@ -6,7 +6,7 @@ from io import BytesIO
 from app.bigram_model import BigramModel
 from app.embedding_model import calculate_embedding
 from app.image_classifier import classify_image
-
+from app.gan_generator import generate_gan_image
 
 app = FastAPI()
 
@@ -72,3 +72,13 @@ async def classify_uploaded_image(
         "filename": file.filename,
         "predicted_class": predicted_class
     }
+
+
+@app.get("/generate-image")
+def generate_image():
+    image_bytes = generate_gan_image()
+
+    return Response(
+        content=image_bytes,
+        media_type="image/png"
+    )

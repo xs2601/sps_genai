@@ -145,3 +145,94 @@ def train_model(
         )
 
     return model
+
+
+def train_gan(
+    generator,
+    discriminator,
+    train_loader,
+    device="cpu",
+    epochs=10,
+    noise_dim=100,
+    lr=0.0002
+):
+    """
+    Train a GAN using alternating discriminator
+    and generator updates.
+    """
+
+    generator = generator.to(device)
+    discriminator = discriminator.to(device)
+
+    criterion = torch.nn.BCELoss()
+
+    optimizer_g = torch.optim.Adam(
+        generator.parameters(), lr=lr, betas=(0.5, 0.999)
+    )
+    optimizer_d = torch.optim.Adam(
+        discriminator.parameters(), lr=lr, betas=(0.5, 0.999)
+    )
+
+    for epoch in range(epochs):
+        generator.train()
+        discriminator.train()
+
+        total_g_loss = 0.0
+        total_d_loss = 0.0
+
+        progress = tqdm(
+            train_loader,
+            desc=f"GAN Epoch {epoch + 1}/{epochs}"
+        )
+
+        for real_images, _ in progress:
+            real_images = real_images.to(device)
+            batch_size = real_images.size(0)
+
+            real_labels = torch.ones(batch_size, 1, device=device)
+            fake_labels = torch.zeros(batch_size, 1, device=device)
+
+            # --------------------
+            # Train Discriminator
+            # --------------------
+            noise = torch.randn(batch_size, noise_dim, device=device)
+            fake_images = generator(noise)
+
+            optimizer_d.zero_grad()
+
+            real_loss = criterion(
+                discriminator(real_images), real_labels
+            )
+            fake_loss = criterion(
+                discriminator(fake_images.detach()), fake_labels
+            )
+
+            d_loss = real_loss + fake_loss
+            d_loss.backward()
+            optimizer_d.step()
+
+            # --------------------
+            # Train Generator
+            # --------------------
+            optimizer_g.zero_grad()
+
+            noise = torch.randn(batch_size, noise_dim, device=device)
+            generated_images = generator(noise)
+
+            g_loss = criterion(
+                discriminator(generated_images), real_labels
+            )
+
+            g_loss.backward()
+            optimizer_g.step()
+
+            total_g_loss += g_loss.item()
+            total_d_loss += d_loss.item()
+
+        print(
+            f"Epoch {epoch + 1}/{epochs}: "
+            f"G Loss={total_g_loss / len(train_loader):.4f}, "
+            f"D Loss={total_d_loss / len(train_loader):.4f}"
+        )
+
+    return generator, discriminator
