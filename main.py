@@ -8,6 +8,7 @@ from app.embedding_model import calculate_embedding
 from app.image_classifier import classify_image
 from app.gan_generator import generate_gan_image
 from app.energy_generator import generate_energy_image
+from app.diffusion_generator import generate_diffusion_image
 
 app = FastAPI()
 
@@ -88,6 +89,16 @@ def generate_image():
 @app.get("/generate-energy-image")
 def generate_energy():
     image_bytes = generate_energy_image()
+
+    return Response(
+        content=image_bytes,
+        media_type="image/png"
+    )
+
+
+@app.get("/generate-diffusion-image")
+def generate_diffusion():
+    image_bytes = generate_diffusion_image()
 
     return Response(
         content=image_bytes,

@@ -1,7 +1,8 @@
 import torch
 from tqdm import tqdm
 from .checkpoints import save_checkpoint
-
+import math
+from itertools import islice
 
 def train_model(
     model,
@@ -373,6 +374,117 @@ def train_energy(
             print(
                 f"Epoch {epoch + 1}/{epochs}: "
                 f"Average Loss={avg_loss:.4f}"
+            )
+
+    return model
+
+
+def cosine_diffusion_schedule(t):
+    """
+    Return signal and noise rates for each timestep.
+    Based on the offset cosine schedule in Module 8.
+    """
+
+    min_signal_rate = 0.02
+    max_signal_rate = 0.95
+
+    start_angle = math.acos(max_signal_rate)
+    end_angle = math.acos(min_signal_rate)
+
+    angles = start_angle + t * (
+        end_angle - start_angle
+    )
+
+    signal_rates = torch.cos(angles)
+    noise_rates = torch.sin(angles)
+
+    return signal_rates, noise_rates
+
+
+def train_diffusion(
+    model,
+    train_loader,
+    optimizer,
+    device="cpu",
+    epochs=1,
+    max_batches=None
+):
+    """
+    Train a diffusion noise-prediction model.
+    """
+
+    model = model.to(device)
+
+    for epoch in range(epochs):
+        model.train()
+        total_loss = 0.0
+        batches_done = 0
+
+        if max_batches is None:
+            batches = train_loader
+            total_batches = len(train_loader)
+        else:
+            total_batches = min(max_batches, len(train_loader))
+            batches = islice(train_loader, total_batches)
+
+        progress = tqdm(
+            batches,
+            total=total_batches,
+            desc=f"Diffusion Epoch {epoch + 1}/{epochs}"
+        )
+
+        for clean_images, _ in progress:
+            clean_images = clean_images.to(device)
+
+            # Generate random noise
+            noise = torch.randn_like(clean_images)
+
+            # Pick random timesteps for each image
+            t = torch.rand(
+                clean_images.size(0), 1, 1, 1,
+                device=device
+            )
+
+            # Add noise to the original images
+            signal_rates, noise_rates = (
+                cosine_diffusion_schedule(t)
+            )
+
+            noisy_images = (
+                signal_rates * clean_images
+                + noise_rates * noise
+            )
+
+            # Predict the noise
+            predicted_noise = model(noisy_images, t)
+
+            # Compare predicted noise with actual noise
+            loss = torch.nn.functional.mse_loss(
+                predicted_noise,
+                noise
+            )
+
+            # Update model weights
+            optimizer.zero_grad()
+            loss.backward()
+
+            torch.nn.utils.clip_grad_norm_(
+                model.parameters(), max_norm=1.0
+            )
+
+            optimizer.step()
+
+            total_loss += loss.item()
+            batches_done += 1
+
+            progress.set_postfix(loss=f"{loss.item():.4f}")
+
+        if batches_done > 0:
+            average_loss = total_loss / batches_done
+
+            print(
+                f"Epoch {epoch + 1}/{epochs}: "
+                f"Average Loss={average_loss:.4f}"
             )
 
     return model
