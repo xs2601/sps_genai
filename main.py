@@ -7,6 +7,7 @@ from app.bigram_model import BigramModel
 from app.embedding_model import calculate_embedding
 from app.image_classifier import classify_image
 from app.gan_generator import generate_gan_image
+from app.energy_generator import generate_energy_image
 
 app = FastAPI()
 
@@ -77,6 +78,16 @@ async def classify_uploaded_image(
 @app.get("/generate-image")
 def generate_image():
     image_bytes = generate_gan_image()
+
+    return Response(
+        content=image_bytes,
+        media_type="image/png"
+    )
+
+
+@app.get("/generate-energy-image")
+def generate_energy():
+    image_bytes = generate_energy_image()
 
     return Response(
         content=image_bytes,

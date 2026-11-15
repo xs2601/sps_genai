@@ -236,3 +236,143 @@ def train_gan(
         )
 
     return generator, discriminator
+
+
+def train_energy_step(
+    model,
+    real_images,
+    optimizer,
+    replay_images=None,
+    steps=10,
+    step_size=10.0,
+    noise_std=0.005,
+    alpha=0.1
+):
+    """
+    Perform one Energy Model training step.
+    """
+
+    from .energy_sampler import generate_energy_samples
+
+    device = next(model.parameters()).device
+    real_images = real_images.to(device)
+
+    # Start from random images or previously generated samples
+    if replay_images is None:
+        initial_images = torch.empty_like(
+            real_images
+        ).uniform_(-1, 1)
+    else:
+        initial_images = replay_images.to(device)
+
+    # Generate negative examples using Langevin sampling
+    fake_images = generate_energy_samples(
+        model,
+        initial_images,
+        steps=steps,
+        step_size=step_size,
+        noise_std=noise_std
+    )
+
+    # Add a small amount of noise to real images
+    real_images = (
+        real_images + torch.randn_like(real_images) * noise_std
+    ).clamp(-1, 1)
+
+    model.train()
+
+    # Calculate energy scores
+    real_energy = model(real_images)
+    fake_energy = model(fake_images)
+
+    # Contrastive divergence loss
+    contrastive_loss = (
+        real_energy.mean() - fake_energy.mean()
+    )
+
+    # Regularization
+    regularization = alpha * (
+        real_energy.square().mean()
+        + fake_energy.square().mean()
+    )
+
+    loss = contrastive_loss + regularization
+
+    # Update model weights
+    optimizer.zero_grad()
+    loss.backward()
+
+    torch.nn.utils.clip_grad_norm_(
+        model.parameters(),
+        max_norm=0.1
+    )
+
+    optimizer.step()
+
+    return loss.item(), fake_images.detach()
+
+
+
+def train_energy(
+    model,
+    train_loader,
+    optimizer,
+    device="cpu",
+    epochs=1,
+    steps=10,
+    max_batches=None
+):
+    """
+    Train an Energy-Based Model on CIFAR-10.
+    """
+
+    model = model.to(device)
+    replay_images = None
+
+    for epoch in range(epochs):
+        model.train()
+        total_loss = 0.0
+        batches_done = 0
+
+        progress = tqdm(
+            train_loader,
+            desc=f"Energy Epoch {epoch + 1}/{epochs}"
+        )
+
+        for batch_idx, (real_images, _) in enumerate(progress):
+
+            # Optionally limit batches for quick testing
+            if max_batches is not None and batch_idx >= max_batches:
+                break
+
+            # Reset replay images if batch sizes differ
+            if (
+                replay_images is not None
+                and replay_images.size(0) != real_images.size(0)
+            ):
+                replay_images = None
+
+            loss, replay_images = train_energy_step(
+                model,
+                real_images,
+                optimizer,
+                replay_images=replay_images,
+                steps=steps
+            )
+
+            total_loss += loss
+            batches_done += 1
+
+            progress.set_postfix(
+                loss=f"{loss:.4f}"
+            )
+
+        if batches_done > 0:
+            avg_loss = total_loss / batches_done
+
+            print(
+                f"Epoch {epoch + 1}/{epochs}: "
+                f"Average Loss={avg_loss:.4f}"
+            )
+
+    return model

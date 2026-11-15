@@ -87,6 +87,33 @@ class GANDiscriminator(nn.Module):
         return self.model(x)
 
 
+class EnergyModel(nn.Module):
+    def __init__(self):
+        super().__init__()
+
+        # CIFAR-10 images have 3 color channels (RGB)
+        self.conv1 = nn.Conv2d(3, 16, kernel_size=5, stride=2, padding=2)
+        self.conv2 = nn.Conv2d(16, 32, kernel_size=3, stride=2, padding=1)
+        self.conv3 = nn.Conv2d(32, 64, kernel_size=3, stride=2, padding=1)
+        self.conv4 = nn.Conv2d(64, 64, kernel_size=3, stride=2, padding=1)
+
+        self.flatten = nn.Flatten()
+        self.fc1 = nn.Linear(64 * 2 * 2, 64)
+        self.fc2 = nn.Linear(64, 1)
+
+    def forward(self, x):
+        x = F.silu(self.conv1(x))
+        x = F.silu(self.conv2(x))
+        x = F.silu(self.conv3(x))
+        x = F.silu(self.conv4(x))
+
+        x = self.flatten(x)
+        x = F.silu(self.fc1(x))
+
+        return self.fc2(x)
+
+
+
 def get_model(model_name):
     if model_name == "CNN":
         return SimpleCNN()
