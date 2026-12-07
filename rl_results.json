@@ -1,0 +1,595 @@
+{
+    "target_format": "Exactly two words",
+    "training_examples": 150,
+    "evaluation_examples": 30,
+    "before": {
+        "summary": {
+            "average_reward": 1.7444444444444445,
+            "format_success_rate": 0.43333333333333335,
+            "average_answer_score": 0.28888888888888886
+        },
+        "examples": [
+            {
+                "expected": "Horace Walpole",
+                "response": "Frederic Bernini",
+                "reward": 4.0,
+                "correct_format": true,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "Jonathan Stewart",
+                "response": "Wilson",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "Lake \u00dcberlingen",
+                "response": "Mainau",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "Bolshevik leaders",
+                "response": "Soviet or Russian",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "random noise",
+                "response": "planes",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "unified electromagnetic",
+                "response": "electric",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "five million",
+                "response": "17,786,419",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "steam turbine",
+                "response": "Victoria",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "devastating loss",
+                "response": "England",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "HD channels",
+                "response": "Substantially More Value",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "terrorist groups",
+                "response": "60",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "over 14,000",
+                "response": "12",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "Roeding Park",
+                "response": "Kearney",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "Dendritic cells",
+                "response": "skin and nose",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "ruin him",
+                "response": "enslave him",
+                "reward": 5.0,
+                "correct_format": true,
+                "answer_score": 0.5
+            },
+            {
+                "expected": "October 2011",
+                "response": "October 2011",
+                "reward": 6.0,
+                "correct_format": true,
+                "answer_score": 1.0
+            },
+            {
+                "expected": "basic channels",
+                "response": "HD channels",
+                "reward": 5.0,
+                "correct_format": true,
+                "answer_score": 0.5
+            },
+            {
+                "expected": "Sky Active",
+                "response": "Sky Active",
+                "reward": 6.0,
+                "correct_format": true,
+                "answer_score": 1.0
+            },
+            {
+                "expected": "late 1970s",
+                "response": "1980 - 1980",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "DeMarcus Ware",
+                "response": "DeMarcus Ware",
+                "reward": 6.0,
+                "correct_format": true,
+                "answer_score": 1.0
+            },
+            {
+                "expected": "'Bucks Point'",
+                "response": "Mechlin",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "The Weavers",
+                "response": "Turnagain Lane",
+                "reward": 4.0,
+                "correct_format": true,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "Barbara Walters",
+                "response": "Barbara Walters",
+                "reward": 6.0,
+                "correct_format": true,
+                "answer_score": 1.0
+            },
+            {
+                "expected": "Carolina Panthers",
+                "response": "NFC North",
+                "reward": 4.0,
+                "correct_format": true,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "Paramount Pictures",
+                "response": "Paramount Pictures",
+                "reward": 6.0,
+                "correct_format": true,
+                "answer_score": 1.0
+            },
+            {
+                "expected": "Nearly 3,000",
+                "response": "25",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "non-peer-reviewed sources",
+                "response": "Professional Reviewer",
+                "reward": 4.0,
+                "correct_format": true,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "Newcastle Diamonds",
+                "response": "Newcastle Diamonds",
+                "reward": 6.0,
+                "correct_format": true,
+                "answer_score": 1.0
+            },
+            {
+                "expected": "Niels Jerne",
+                "response": "Niels Jerne",
+                "reward": 6.0,
+                "correct_format": true,
+                "answer_score": 1.0
+            },
+            {
+                "expected": "$1.2 billion",
+                "response": "over $1 billion",
+                "reward": 0.33333333333333326,
+                "correct_format": false,
+                "answer_score": 0.6666666666666666
+            }
+        ]
+    },
+    "after": {
+        "summary": {
+            "average_reward": 1.2348148148148148,
+            "format_success_rate": 0.43333333333333335,
+            "average_answer_score": 0.30074074074074075
+        },
+        "examples": [
+            {
+                "expected": "Horace Walpole",
+                "response": "Gian Lorenzo Bernini",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "Jonathan Stewart",
+                "response": "Jordan Norwood",
+                "reward": 4.0,
+                "correct_format": true,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "Lake \u00dcberlingen",
+                "response": "Lindau \u00deberlingen",
+                "reward": 4.0,
+                "correct_format": true,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "Bolshevik leaders",
+                "response": "Tsarist Empire Tsorenizatsiia Korenizatsiia K",
+                "reward": -3.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "random noise",
+                "response": "random noise",
+                "reward": 6.0,
+                "correct_format": true,
+                "answer_score": 1.0
+            },
+            {
+                "expected": "unified electromagnetic",
+                "response": "Lorentz's Law",
+                "reward": 4.0,
+                "correct_format": true,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "five million",
+                "response": "17,786,419",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "steam turbine",
+                "response": "steam turbine plant",
+                "reward": 0.6000000000000001,
+                "correct_format": false,
+                "answer_score": 0.8
+            },
+            {
+                "expected": "devastating loss",
+                "response": "Newcastle Newcastle Newcastle",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "HD channels",
+                "response": "NTL and Telewest",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "terrorist groups",
+                "response": "Bloodless Coup",
+                "reward": 4.0,
+                "correct_format": true,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "over 14,000",
+                "response": "Talbot Hughes V&A",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "Roeding Park",
+                "response": "Kearney Mansion and Playland",
+                "reward": -2.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "Dendritic cells",
+                "response": "SCENIVIUS VEGNER VEGNER vEGNER sacchar",
+                "reward": -3.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "ruin him",
+                "response": "Tyne during the tyne strike",
+                "reward": -3.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "October 2011",
+                "response": "October 2011",
+                "reward": 6.0,
+                "correct_format": true,
+                "answer_score": 1.0
+            },
+            {
+                "expected": "basic channels",
+                "response": "HD channels and Video On Demand content",
+                "reward": -2.5555555555555554,
+                "correct_format": false,
+                "answer_score": 0.22222222222222224
+            },
+            {
+                "expected": "Sky Active",
+                "response": "Sky Interactive Active",
+                "reward": 0.6000000000000001,
+                "correct_format": false,
+                "answer_score": 0.8
+            },
+            {
+                "expected": "late 1970s",
+                "response": "Olive and Wishon Avenues",
+                "reward": -2.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "DeMarcus Ware",
+                "response": "DeMarcus Ware",
+                "reward": 6.0,
+                "correct_format": true,
+                "answer_score": 1.0
+            },
+            {
+                "expected": "'Bucks Point'",
+                "response": "Mechlin lace",
+                "reward": 4.0,
+                "correct_format": true,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "The Weavers",
+                "response": "Turnagain Lane",
+                "reward": 4.0,
+                "correct_format": true,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "Barbara Walters",
+                "response": "Barbara Walters",
+                "reward": 6.0,
+                "correct_format": true,
+                "answer_score": 1.0
+            },
+            {
+                "expected": "Carolina Panthers",
+                "response": "NFC champions Saints Saints Saints",
+                "reward": -3.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "Paramount Pictures",
+                "response": "Paramount Pictures",
+                "reward": 6.0,
+                "correct_format": true,
+                "answer_score": 1.0
+            },
+            {
+                "expected": "Nearly 3,000",
+                "response": "Aix Bordeaux Bourges",
+                "reward": -1.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            },
+            {
+                "expected": "non-peer-reviewed sources",
+                "response": "government agencies and non-governmental organizations",
+                "reward": -2.6,
+                "correct_format": false,
+                "answer_score": 0.2
+            },
+            {
+                "expected": "Newcastle Diamonds",
+                "response": "Newcastle Diamonds",
+                "reward": 6.0,
+                "correct_format": true,
+                "answer_score": 1.0
+            },
+            {
+                "expected": "Niels Jerne",
+                "response": "Niels Jerne",
+                "reward": 6.0,
+                "correct_format": true,
+                "answer_score": 1.0
+            },
+            {
+                "expected": "$1.2 billion",
+                "response": "Levi's Stadium San Francisco Bay Area",
+                "reward": -3.0,
+                "correct_format": false,
+                "answer_score": 0.0
+            }
+        ]
+    },
+    "training_rewards": [
+        4.0,
+        -2.0,
+        -1.0,
+        0.33333333333333326,
+        -1.0,
+        -1.0,
+        6.0,
+        -0.19999999999999996,
+        -1.0,
+        6.0,
+        -1.0,
+        0.6000000000000001,
+        4.0,
+        -0.19999999999999996,
+        4.0,
+        6.0,
+        5.0,
+        4.0,
+        4.0,
+        4.0,
+        0.33333333333333326,
+        -1.0,
+        6.0,
+        -1.0,
+        4.0,
+        6.0,
+        6.0,
+        -3.0,
+        -1.0,
+        -2.0,
+        -1.0,
+        0.33333333333333326,
+        -1.0,
+        -1.0,
+        0.33333333333333326,
+        5.6,
+        -1.0,
+        6.0,
+        -3.0,
+        -1.0,
+        6.0,
+        5.0,
+        -1.0,
+        6.0,
+        4.0,
+        6.0,
+        6.0,
+        5.0,
+        6.0,
+        4.0,
+        6.0,
+        0.6000000000000001,
+        6.0,
+        6.0,
+        4.0,
+        -1.0,
+        4.0,
+        -2.0,
+        4.0,
+        4.0,
+        0.33333333333333326,
+        6.0,
+        -1.0,
+        6.0,
+        6.0,
+        -3.0,
+        4.0,
+        -3.0,
+        6.0,
+        6.0,
+        -1.0,
+        -1.0,
+        -3.0,
+        4.8,
+        6.0,
+        -1.0,
+        -1.0,
+        4.0,
+        -3.0,
+        6.0,
+        4.0,
+        -1.0,
+        6.0,
+        4.0,
+        6.0,
+        -3.0,
+        6.0,
+        -2.0,
+        6.0,
+        5.0,
+        -0.6666666666666667,
+        4.0,
+        4.0,
+        6.0,
+        0.6000000000000001,
+        -2.0,
+        4.0,
+        6.0,
+        4.0,
+        6.0,
+        4.0,
+        6.0,
+        4.0,
+        6.0,
+        4.0,
+        -2.5555555555555554,
+        -0.6666666666666667,
+        4.0,
+        -1.0,
+        4.0,
+        6.0,
+        6.0,
+        -2.5555555555555554,
+        -1.0,
+        -1.0,
+        -2.0,
+        5.0,
+        -1.0,
+        4.0,
+        -0.6666666666666667,
+        -1.0,
+        6.0,
+        -1.0,
+        -1.0,
+        6.0,
+        0.6000000000000001,
+        -3.0,
+        -1.0,
+        4.0,
+        6.0,
+        6.0,
+        -3.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        4.0,
+        -0.19999999999999996,
+        -2.4285714285714284,
+        4.0,
+        4.0,
+        0.33333333333333326,
+        -1.0,
+        -3.0,
+        -3.0,
+        -3.0,
+        0.6000000000000001,
+        0.6000000000000001,
+        4.0,
+        -2.0,
+        -0.6666666666666667
+    ]
+}
